@@ -1,0 +1,26 @@
+name: Build WorFly Remote Android APK
+
+on:
+  push:
+    branches:
+      - wor-fly-android
+    paths:
+      - ".github/workflows/worfly-android.yml"
+      - "flutter/android/**"
+      - "flutter/**"
+      - "src/**"
+      - "libs/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build-android:
+    uses: ./.github/workflows/flutter-build.yml
+    with:
+      upload-artifact: true
+      upload-tag: worfly-nightly
+      publish-update-metadata: false
